@@ -93,9 +93,11 @@ python AlchemiacController.py
    EEG and PPG times are on a regular grid (250 Hz and 50 Hz) anchored on the PC arrival time of the first packet;
    motion times are the PC arrival time of each IMU notification. See [Timestamps](#timestamps).
 
-6. **Streaming duration** — After a 1-second stabilisation pause, the session streams for 240 seconds (4 minutes) then shuts down automatically. You can also press **Ctrl+C** at any time for a clean shutdown.
+   The files are written to disk every second, so a crash or a forced stop loses about one second of data at most.
 
-7. **Shutdown** — The proxy unsubscribes from all characteristics, disconnects from the device, flushes the CSV files, and terminates the visualizer process:
+6. **Streaming duration** — After a 1-second stabilisation pause, the session streams for 240 seconds (4 minutes) then shuts down automatically. You can also press **Ctrl+C** at any time: the recording stops and the files are saved. Closing the visualizer window does not stop the recording.
+
+7. **Shutdown** — The proxy unsubscribes from all characteristics, disconnects from the device, closes the CSV files, and closes the visualizer window:
 
    ```
    [MAIN] Cleaning up…
